@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { popupState } from '../popupState'
 
 const columns = [
-    { number: '01', title: 'SKILLS', content: ['Kaotim', 'Samsung', 'CelcomDigi', 'Aeson', 'S', 'aa'] },
-    { number: '02', title: 'PAST WORKS', content: ['WP', 'payload', 'nextjs', 'react', 'sql'] },
+    { number: '01', title: 'PAST WORKS', content: ['Kaotim', 'Samsung', 'CelcomDigi', 'Aeson', 'S', 'aa'] },
+    { number: '02', title: 'SKILLS', content: ['WP', 'payload', 'nextjs', 'react', 'sql'] },
     { number: '03', title: 'Contact me', content: ['amaliantsha@gmail.com', '0196117609'] },
 ]
 

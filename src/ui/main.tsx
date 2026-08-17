@@ -8,7 +8,9 @@ import { App } from './App'
 import { Popup } from './Popup'
 import { LeftPanel } from './LeftPanel'
 import { RightPanel } from './RightPanel'
+import { BackPanel } from './BackPanel'
 import { StickerModal } from './StickerModal'
+import { popupState } from '../popupState'
 import { GUI } from 'dat.gui'
 
 //#region scene
@@ -150,6 +152,23 @@ const rightPanelRoot = createRoot(rightPanelEl)
 rightPanelRoot.render(<RightPanel />)
 //#endregion
 
+//#region back wall — scattered image "stickers" (same style as the right wall)
+const backPanelEl = document.createElement('div')
+backPanelEl.style.pointerEvents = 'auto'
+backPanelEl.style.width = '1800px'
+backPanelEl.style.height = '1800px'
+backPanelEl.style.backfaceVisibility = 'hidden'
+
+const backPanelObject = new CSS3DObject(backPanelEl)
+backPanelObject.position.set(0, 0, 0.99) // back wall (opposite the App menu wall)
+backPanelObject.rotation.y = Math.PI // face into the room from the back wall
+backPanelObject.scale.set(0.001, 0.001, 0.001)
+scene.add(backPanelObject)
+
+const backPanelRoot = createRoot(backPanelEl)
+backPanelRoot.render(<BackPanel />)
+//#endregion
+
 //#region sticker modal — screen-space HTML overlay (mounted on #ui-root, not in the 3D room)
 const modalRoot = createRoot(document.getElementById('ui-root')!)
 modalRoot.render(<StickerModal />)
@@ -196,6 +215,28 @@ window.addEventListener(
 )
 //#endregion
 
+//#region facing-based active column
+// Highlights whichever App-panel column matches the wall you're looking at.
+let lastFacingColumn: number | null = null
+
+function updateFacingColumn() {
+    // azimuth of the camera around the room centre (orbit target is the origin)
+    const a = Math.atan2(camera.position.x, camera.position.z)
+    const quarter = Math.PI / 4
+
+    let column: number | null = null
+    if (a > quarter && a < 3 * quarter) column = 2 // facing the left wall    -> Contact me
+    else if (a < -quarter && a > -3 * quarter) column = 1 // facing the right wall  -> Past Work
+    else if (Math.abs(a) > 3 * quarter) column = 0 // facing the front/behind wall -> Skills
+    // |a| <= quarter => facing the App (back) wall: keep the current selection
+
+    if (column !== lastFacingColumn) {
+        lastFacingColumn = column
+        if (column !== null) popupState.setActiveColumn(column)
+    }
+}
+//#endregion
+
 function animate() {
     requestAnimationFrame(animate)
 
@@ -210,6 +251,8 @@ function animate() {
     }
 
     controls.update()
+
+    updateFacingColumn()
 
     renderer.render(scene, camera)
     cssRenderer.render(scene, camera)

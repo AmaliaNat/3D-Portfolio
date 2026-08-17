@@ -1,16 +1,12 @@
 import { useEffect, useState } from 'react'
 import { stickerState } from '../stickerState'
-import { stickers } from './stickers'
 
 export function StickerModal() {
     const [snapshot, setSnapshot] = useState(stickerState.getSnapshot())
 
     useEffect(() => stickerState.subscribe(setSnapshot), [])
 
-    const { activeSticker } = snapshot
-    if (activeSticker === null || activeSticker === undefined) return null
-
-    const sticker = stickers[activeSticker]
+    const sticker = snapshot.activeSticker
     if (!sticker) return null
 
     return (
