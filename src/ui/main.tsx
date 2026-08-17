@@ -7,6 +7,8 @@ import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { Popup } from './Popup'
 import { LeftPanel } from './LeftPanel'
+import { RightPanel } from './RightPanel'
+import { StickerModal } from './StickerModal'
 import { GUI } from 'dat.gui'
 
 //#region scene
@@ -129,6 +131,28 @@ scene.add(leftPanelObject)
 
 const leftPanelRoot = createRoot(leftPanelEl)
 leftPanelRoot.render(<LeftPanel />)
+//#endregion
+
+//#region right wall — scattered image "stickers" (each opens a modal)
+const rightPanelEl = document.createElement('div')
+rightPanelEl.style.pointerEvents = 'auto'
+rightPanelEl.style.width = '1800px'
+rightPanelEl.style.height = '1800px'
+rightPanelEl.style.backfaceVisibility = 'hidden'
+
+const rightPanelObject = new CSS3DObject(rightPanelEl)
+rightPanelObject.position.set(0.99, 0, 0) // right wall
+rightPanelObject.rotation.y = -Math.PI / 2 // face into the room from the right wall
+rightPanelObject.scale.set(0.001, 0.001, 0.001)
+scene.add(rightPanelObject)
+
+const rightPanelRoot = createRoot(rightPanelEl)
+rightPanelRoot.render(<RightPanel />)
+//#endregion
+
+//#region sticker modal — screen-space HTML overlay (mounted on #ui-root, not in the 3D room)
+const modalRoot = createRoot(document.getElementById('ui-root')!)
+modalRoot.render(<StickerModal />)
 //#endregion
 
 //#region gui
