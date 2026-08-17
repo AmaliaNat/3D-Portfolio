@@ -10,6 +10,7 @@ import { LeftPanel } from './LeftPanel'
 import { RightPanel } from './RightPanel'
 import { BackPanel } from './BackPanel'
 import { StickerModal } from './StickerModal'
+import { ScrollHint } from './ScrollHint'
 import { popupState } from '../popupState'
 import { GUI } from 'dat.gui'
 
@@ -169,9 +170,14 @@ const backPanelRoot = createRoot(backPanelEl)
 backPanelRoot.render(<BackPanel />)
 //#endregion
 
-//#region sticker modal — screen-space HTML overlay (mounted on #ui-root, not in the 3D room)
-const modalRoot = createRoot(document.getElementById('ui-root')!)
-modalRoot.render(<StickerModal />)
+//#region screen-space HTML overlays — sticker modal + first-entry scroll hint (on #ui-root, not in the 3D room)
+const overlayRoot = createRoot(document.getElementById('ui-root')!)
+overlayRoot.render(
+    <>
+        <StickerModal />
+        <ScrollHint />
+    </>,
+)
 //#endregion
 
 //#region gui
