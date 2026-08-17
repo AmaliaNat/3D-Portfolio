@@ -49,6 +49,7 @@ controls.target.set(0, 0, 0)
 controls.enableDamping = true
 controls.minDistance = 0.3
 controls.maxDistance = 0.6
+controls.enableZoom = false
 //#endregion
 
 //#region room
@@ -151,8 +152,41 @@ cameraFolder.add(camera, 'far', 0.01, 10).onChange(() => {
 cameraFolder.open()
 //#endregion
 
+//#region scroll-driven horizontal rotation
+// The mouse wheel turns the view around the room instead of zooming.
+// `azimuthTarget` accumulates wheel input; `azimuth` eases toward it each
+// frame for smooth, momentum-like motion. We rotate the camera's offset from
+// the orbit target by the per-frame delta, then let OrbitControls reconcile,
+// so pointer drag still works on top of the scroll rotation.
+let azimuthTarget = 0
+let azimuth = 0
+let azimuthPrev = 0
+const yAxis = new THREE.Vector3(0, 1, 0)
+const scrollOffset = new THREE.Vector3()
+const scrollSpeed = 0.003 // radians of turn per wheel unit — negate to reverse direction
+const scrollSmoothing = 0.12 // 0 = no easing, 1 = instant snap
+
+window.addEventListener(
+    'wheel',
+    (e) => {
+        azimuthTarget += e.deltaY * scrollSpeed
+    },
+    { passive: true },
+)
+//#endregion
+
 function animate() {
     requestAnimationFrame(animate)
+
+    // ease the scroll-driven azimuth and apply this frame's delta to the camera
+    azimuth += (azimuthTarget - azimuth) * scrollSmoothing
+    const delta = azimuth - azimuthPrev
+    azimuthPrev = azimuth
+    if (delta !== 0) {
+        scrollOffset.copy(camera.position).sub(controls.target)
+        scrollOffset.applyAxisAngle(yAxis, delta)
+        camera.position.copy(controls.target).add(scrollOffset)
+    }
 
     controls.update()
 

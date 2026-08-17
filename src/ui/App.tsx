@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { ImportantMark } from '../components/ImportantMark'
 import { popupState } from '../popupState'
 
 const columns = [
@@ -19,31 +18,6 @@ export function App() {
 
     const handleColumnClick = (i: number) => {
         popupState.setActiveColumn(currentActiveColumn === i ? null : i)
-    }
-
-    const renderIcon = (columnIndex: number, itemIndex: number) => {
-        if (columnIndex === 2) {
-            if (itemIndex === 0) {
-                return (
-                    <svg className="w-10 h-10 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-                    </svg>
-                )
-            }
-            if (itemIndex === 1) {
-                return (
-                    <svg className="w-10 h-10 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 00-1.009.382l-1.295 1.554a12.012 12.012 0 01-5.69-5.69l1.554-1.295a1.125 1.125 0 00.382-1.009L7.214 3.102A1.125 1.125 0 006.09 2.25H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-                    </svg>
-                )
-            }
-        }
-
-        return (
-            <svg className="w-10 h-10 shrink-0" fill="#ffffff" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
-                <path d="M207.67432,174a3.99891,3.99891,0,0,1-5.46387,1.46436L132,134.92847V216a4,4,0,0,1-8,0V134.92847L53.78955,175.46436a4.00022,4.00022,0,0,1-4-6.92872L119.99951,128l-70.21-40.53564a4.00022,4.00022,0,0,1,4-6.92872L124,121.07153V40a4,4,0,0,1,8,0v81.07153l70.21045-40.53589a4.00022,4.00022,0,0,1,4,6.92872L136.00049,128l70.21,40.53564A4.00006,4.00006,0,0,1,207.67432,174Z"></path>
-            </svg>
-        )
     }
 
     return (

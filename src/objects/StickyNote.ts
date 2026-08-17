@@ -23,5 +23,29 @@ export class StickyNote extends THREE.Mesh {
     }
 
     placeOnWall(wall: 'front' | 'back' | 'left' | 'right', x: number, y: number) {
+
+        const half = 1
+        const offset = 0.001
+
+        switch (wall) {
+            case 'front':
+
+                this.position.set(x, y, half - offset)
+                this.rotation.set(0, Math.PI, 0)
+                break
+            case 'back':
+
+                this.position.set(x, y, -half + offset)
+                this.rotation.set(0, 0, 0)
+                break
+            case 'left':
+                this.position.set(-half + offset, y, x)
+                this.rotation.set(0, Math.PI / 2, 0)
+                break
+            case 'right':
+                this.position.set(half - offset, y, x)
+                this.rotation.set(0, -Math.PI / 2, 0)
+                break
+        }
     }
 }
