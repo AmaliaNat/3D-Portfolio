@@ -64,8 +64,6 @@ scene.add(ambientLight)
 //#endregion
 
 //#region wall-anchored "About me" panel
-// this is the single point on the wall the whole panel is pinned to.
-// adjust to wherever you want it to physically sit on the wall.
 const panelAnchor = new THREE.Vector3(0, 0.2, -0.99)
 const projectedPoint = new THREE.Vector3()
 //#endregion
