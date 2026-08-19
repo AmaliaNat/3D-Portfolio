@@ -9,9 +9,11 @@ export type Sticker = {
 }
 
 export const rightStickers: Sticker[] = [
-    { image: '/images/color.jpg', title: 'Color Study', description: 'Placeholder artwork #1', x: 6, y: 8, rotate: -8, size: 430 },
-    { image: '/images/paper.jpg', title: 'Paper Notes', description: 'Placeholder artwork #2', x: 38, y: 4, rotate: 6, size: 380 },
-    { image: '/images/cardboard-texture.jpg', title: 'Cardboard', description: 'Placeholder artwork #3', x: 68, y: 12, rotate: -5, size: 400 },
+    { image: '/images/kaotim_motor_sticker.png', title: 'Color Study', description: 'Placeholder artwork #1', x: 6, y: 8, rotate: -8, size: 1000 },
+
+    {
+        image: '/images/imu_sticker.png', title: 'Cardboard', description: 'Placeholder artwork #3', x: 68, y: 12, rotate: -5, size: 800
+    },
     { image: '/images/grey.png', title: 'Grey Study', description: 'Placeholder artwork #4', x: 14, y: 40, rotate: 9, size: 360 },
     { image: '/images/25599.jpg', title: 'Mockup 25599', description: 'Placeholder artwork #5', x: 44, y: 38, rotate: -7, size: 440 },
     { image: '/images/bg-nostalgic.png', title: 'Nostalgia', description: 'Placeholder artwork #6', x: 72, y: 44, rotate: 5, size: 380 },

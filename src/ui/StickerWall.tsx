@@ -23,7 +23,7 @@ export function StickerWall({ stickers }: { stickers: Sticker[] }) {
                         alt={s.title}
                         draggable={false}
                         style={{ width: s.size }}
-                        className="block rounded-md border-[10px] border-white shadow-[0_12px_30px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-110"
+                        className="block rounded-md transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-110"
                     />
                 </button>
             ))}
