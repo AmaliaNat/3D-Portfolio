@@ -12,6 +12,8 @@ import { BackPanel } from './BackPanel'
 import { StickerModal } from './StickerModal'
 import { ScrollHint } from './ScrollHint'
 import { LockedPage } from './LockedPage'
+import { LoadingScreen } from './LoadingScreen'
+import { loadingState } from '../loadingState'
 import { popupState } from '../popupState'
 import { GUI } from 'dat.gui'
 
