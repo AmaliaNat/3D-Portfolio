@@ -5,11 +5,7 @@ const SEGMENTS = 24
 const MIN_DISPLAY_MS = 1300
 
 export function LoadingScreen() {
-    const [snapshot, setSnapshot] = useState(loadingState.getSnapshot())
     const [gone, setGone] = useState(false)
-
-    useEffect(() => loadingState.subscribe(setSnapshot), [])
-
 
     const display = useRef(0)
     const [, forceRender] = useState(0)
@@ -58,19 +54,9 @@ export function LoadingScreen() {
         <div
             className={`fixed inset-0 z-[10000] flex flex-col items-center justify-center gap-9 bg-white transition-opacity duration-500 ${gone ? 'opacity-0' : 'opacity-100'}`}
         >
-            {/* pixel-art checker strip for the vintage vibe */}
-            <div
-                className="h-3 w-[clamp(220px,60vw,520px)] opacity-80"
-                style={{
-                    backgroundImage:
-                        'repeating-linear-gradient(90deg,#000 0 6px,#fff 6px 12px)',
-                }}
-                aria-hidden
-            />
-
             {/* title */}
             <div className="flex items-center gap-3">
-                <h2 className="font-salsa text-[clamp(1.3rem,4vw,1.7rem)] uppercase tracking-[0.35em] text-black">
+                <h2 className="font-hiker text-[clamp(3rem,12vw,8rem)] uppercase tracking-[0.2em] text-black">
                     Loading
                 </h2>
                 <span className="inline-block h-4 w-2 bg-black" style={{ animation: 'loadBlink 1s steps(1) infinite' }} />
@@ -85,7 +71,7 @@ export function LoadingScreen() {
 
             {/* segmented loading bar (black outline + vertical black cells) */}
             <div
-                className="relative"
+                className="relative rounded-[10px]"
                 style={{
                     width: 'clamp(220px,60vw,520px)',
                     height: 'clamp(30px,7vw,44px)',
@@ -96,7 +82,7 @@ export function LoadingScreen() {
                 role="progressbar"
                 aria-valuemin={0}
                 aria-valuemax={100}
-                aria-valuenow={pct}
+                aria-valuenow={Math.round(display.current)}
                 aria-label="Loading"
             >
                 <div
@@ -121,9 +107,6 @@ export function LoadingScreen() {
 
             {/* percent readout */}
             <div className="flex w-[clamp(220px,60vw,520px)] items-center justify-between">
-                <span className="font-mono text-sm uppercase tracking-[0.25em] text-black/70">
-                    Amalia.portfolio
-                </span>
                 <span
                     className="font-mono text-sm font-bold tabular-nums text-black"
                     style={{ letterSpacing: '0.15em' }}

@@ -17,6 +17,17 @@ import { loadingState } from '../loadingState'
 import { popupState } from '../popupState'
 import { GUI } from 'dat.gui'
 
+//#region screen-space HTML overlays — mounted early so the loading screen shows
+const overlayRoot = createRoot(document.getElementById('ui-root')!)
+overlayRoot.render(
+    <>
+        <LoadingScreen />
+        <LockedPage />
+        <StickerModal />
+        <ScrollHint />
+    </>,
+)
+//#endregion
 //#region scene
 const scene = new THREE.Scene()
 scene.add(new THREE.AxesHelper(5))
@@ -63,7 +74,11 @@ controls.enableZoom = false
 //#region room
 const geometry = new THREE.BoxGeometry(2, 2, 2)
 
-const loader = new THREE.TextureLoader()
+const manager = new THREE.LoadingManager()
+manager.onProgress = (_url, loaded, total) => {
+    loadingState.setProgress((loaded / total) * 100)
+}
+const loader = new THREE.TextureLoader(manager)
 const texture = loader.load('/textures/steel.jpg')
 
 const material = new THREE.MeshBasicMaterial({
@@ -173,17 +188,6 @@ const backPanelRoot = createRoot(backPanelEl)
 backPanelRoot.render(<BackPanel />)
 //#endregion
 
-//#region screen-space HTML overlays — sticker modal + first-entry scroll hint (on #ui-root, not in the 3D room)
-const overlayRoot = createRoot(document.getElementById('ui-root')!)
-overlayRoot.render(
-    <>
-        <LockedPage />
-        <StickerModal />
-        <ScrollHint />
-    </>,
-)
-//#endregion
-
 //#region gui
 const gui = new GUI()
 const cameraFolder = gui.addFolder('Camera')
@@ -246,6 +250,8 @@ function updateFacingColumn() {
     }
 }
 //#endregion
+
+loadingState.setDone() // scene + fonts are ready — let the loading screen finish & fade
 
 function animate() {
     requestAnimationFrame(animate)
