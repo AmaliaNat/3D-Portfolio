@@ -9,17 +9,69 @@ export type Sticker = {
 }
 
 export const rightStickers: Sticker[] = [
-    { image: '/images/kaotim_motor_sticker.png', title: 'Color Study', description: 'Placeholder artwork #1', x: 6, y: 8, rotate: -8, size: 1000 },
-
     {
-        image: '/images/imu_sticker.png', title: 'Cardboard', description: 'Placeholder artwork #3', x: 68, y: 12, rotate: -5, size: 800
+        image: '/images/sticker_kaotim_motor.png',
+        title: 'Kaotim Car | Motor',
+        description: 'Built the CMS and parts of the frontend using React, with a Node.js backend.',
+        x: 6,
+        y: 8,
+        rotate: -8,
+        size: 1000
     },
-    { image: '/images/grey.png', title: 'Grey Study', description: 'Placeholder artwork #4', x: 14, y: 40, rotate: 9, size: 360 },
-    { image: '/images/25599.jpg', title: 'Mockup 25599', description: 'Placeholder artwork #5', x: 44, y: 38, rotate: -7, size: 440 },
-    { image: '/images/bg-nostalgic.png', title: 'Nostalgia', description: 'Placeholder artwork #6', x: 72, y: 44, rotate: 5, size: 380 },
-    { image: '/images/fluffy-star.png', title: 'Fluffy Star', description: 'Placeholder artwork #7', x: 10, y: 70, rotate: -6, size: 340 },
-    { image: '/images/testss2.png', title: 'Test Two', description: 'Placeholder artwork #8', x: 42, y: 72, rotate: 8, size: 360 },
-    { image: '/images/test.png', title: 'Test One', description: 'Placeholder artwork #9', x: 70, y: 74, rotate: -9, size: 350 },
+    {
+        image: '/images/sticker_celcomdigi.png',
+        title: 'Cardboard',
+        description: 'Coded the Node.js backend for a temporary tournament game platform used during their sports day.',
+        x: 68,
+        y: 12,
+        rotate: -5,
+        size: 800
+    },
+    {
+        image: '/images/sticker_celcomdigi.png',
+        title: 'Grey Study',
+        description: 'Placeholder artwork #4',
+        x: 10,
+        y: 40,
+        rotate: 9,
+        size: 600
+    },
+    {
+        image: '/images/sticker_aeson.png',
+        title: 'Nostalgia',
+        description: 'Built a headless WordPress setup using JS, with a React frontend.',
+        x: 66,
+        y: 44,
+        rotate: 5,
+        size: 600
+    },
+    {
+        image: '/images/fluffy-star.png',
+        title: 'Fluffy Star',
+        description: 'Placeholder artwork #7',
+        x: 10,
+        y: 70,
+        rotate: -6,
+        size: 340
+    },
+    {
+        image: '/images/sticker_straitsbank.png',
+        title: 'Test Two',
+        description: 'Built a headless architecture utilizing Payload CMS.',
+        x: 42,
+        y: 72,
+        rotate: 8,
+        size: 500
+    },
+    {
+        image: '/images/imu_sticker.png',
+        title: 'Test One',
+        description: 'Built using headless WordPress integrated with Next.js.',
+        x: 70,
+        y: 74,
+        rotate: -9,
+        size: 800
+    },
 ]
 
 // Back wall (opposite the App menu wall) — a different scattered arrangement

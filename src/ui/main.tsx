@@ -22,7 +22,7 @@ const overlayRoot = createRoot(document.getElementById('ui-root')!)
 overlayRoot.render(
     <>
         <LoadingScreen />
-        <LockedPage />
+        {/* <LockedPage /> */}
         <StickerModal />
         <ScrollHint />
     </>,
