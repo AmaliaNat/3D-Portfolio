@@ -11,6 +11,7 @@ import { RightPanel } from './RightPanel'
 import { BackPanel } from './BackPanel'
 import { StickerModal } from './StickerModal'
 import { ScrollHint } from './ScrollHint'
+import { LockedPage } from './LockedPage'
 import { popupState } from '../popupState'
 import { GUI } from 'dat.gui'
 
@@ -174,6 +175,7 @@ backPanelRoot.render(<BackPanel />)
 const overlayRoot = createRoot(document.getElementById('ui-root')!)
 overlayRoot.render(
     <>
+        <LockedPage />
         <StickerModal />
         <ScrollHint />
     </>,
